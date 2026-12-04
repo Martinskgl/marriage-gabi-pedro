@@ -297,8 +297,8 @@ export const site = {
       value: { pt: "Passeio Completo", en: "Formal" },
       text: [
         {
-          pt: "Queremos que todos estejam elegantes e confortáveis para celebrar esse dia com a gente! Ternos e vestidos elegantes são bem-vindos para tornar a noite ainda mais especial.",
-          en: "We want everyone to be elegant and comfortable to celebrate this day with us! Elegant suits and dresses are welcome to make the evening even more special.",
+          pt: "Queremos que todos estejam elegantes e confortáveis para celebrar esse dia com a gente! Vestimentas sofisticadas são bem-vindas para tornar a noite ainda mais especial.",
+          en: "We want everyone to be elegant and comfortable to celebrate this day with us! Sophisticated attire is welcome to make the evening even more special.",
         },
         {
           pt: "Pedimos que evitem trajes de cores claras.",
