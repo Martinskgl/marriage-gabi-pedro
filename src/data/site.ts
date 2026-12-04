@@ -52,7 +52,7 @@ export const site = {
   },
 
   links: {
-    rsvp: "", // Aguardando mais informações
+    rsvp: "https://assessoriavip.com.br/rsvpUnico/53fd4910efea11f1a7df75d54398b122",
     gifts: "", // Aguardando mais informações
   },
 
