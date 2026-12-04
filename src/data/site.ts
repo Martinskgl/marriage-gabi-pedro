@@ -375,13 +375,6 @@ export const site = {
         link: "https://www.fairmont.com/copacabana-rio/",
         image: { src: "/photos/hoteis/fairmont-copacabana.webp", width: 1200, height: 766, alt: "Fairmont Rio de Janeiro Copacabana" },
       },
-      {
-        name: "Copacabana Palace, A Belmond Hotel",
-        area: "Copacabana",
-        address: "Avenida Atlântica, 1702 — Copacabana",
-        link: "https://www.belmond.com/pt-br/hotels/south-america/brazil/copacabana-palace-rio-de-janeiro",
-        image: { src: "/photos/hoteis/copacabana-palace.webp", width: 1200, height: 593, alt: "Copacabana Palace, A Belmond Hotel" },
-      },
     ],
     cta: { pt: "Site do hotel", en: "Hotel website" },
   },
