@@ -39,7 +39,7 @@ export const site = {
 
   wedding: {
     // Data/hora usadas pela contagem regressiva (fuso de Brasília)
-    dateISO: "2027-06-26T16:00:00-03:00",
+    dateISO: "2027-06-26T20:00:00-03:00",
     dateLong: { pt: "26 de junho de 2027", en: "June 26, 2027" },
     dateShort: "26. 06. 2027",
     city: "Rio de Janeiro",
@@ -271,7 +271,7 @@ export const site = {
     items: [
       {
         label: { pt: "Recepção & Cerimônia", en: "Reception & Ceremony" },
-        time: { pt: "16h", en: "4 PM" } as Text,
+        time: { pt: "20h", en: "8 PM" } as Text,
         place: "Itanhangá Golf Club — Rio de Janeiro",
         map: MAPS_ITANHANGA,
       },
