@@ -147,7 +147,7 @@ function GiftCard({ gift, lang }: { gift: Gift; lang: Locale }) {
           productId: gift.uuid,
           nome: data.get("nome"),
           email: data.get("email"),
-          website: data.get("website"),
+          website: data.get("gp_hp_7c2e"), // campo anti-robô (o nome do input não pode ser reconhecido pelo autopreenchimento)
         }),
       });
       const json = await res.json();
@@ -205,7 +205,7 @@ function GiftCard({ gift, lang }: { gift: Gift; lang: Locale }) {
             <input name="email" type="email" required maxLength={200} autoComplete="email" />
           </label>
           {/* Campo invisível contra robôs: pessoas não preenchem */}
-          <input name="website" type="text" tabIndex={-1} autoComplete="off" className="guestbook__trap" aria-hidden="true" />
+          <input name="gp_hp_7c2e" type="text" tabIndex={-1} autoComplete="off" data-lpignore="true" data-1p-ignore className="guestbook__trap" aria-hidden="true" />
           <div className="gift__actions">
             <button type="submit" className="btn btn--solid" disabled={status === "sending"}>
               {t(status === "sending" ? g.sending : g.confirm, lang)}
