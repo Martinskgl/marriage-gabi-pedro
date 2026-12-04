@@ -374,6 +374,11 @@ export function Gifts({ lang }: P) {
         ) : (
           <GiftList lang={lang} />
         )}
+        <div className="gifts-pix" data-reveal>
+          <h3 className="gifts-pix__title">{t(gifts.pix.title, lang)}</h3>
+          <p>{t(gifts.pix.text, lang)}</p>
+          <p className="gifts-pix__key">Pix: {gifts.pix.key}</p>
+        </div>
       </div>
     </section>
   );

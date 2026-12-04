@@ -444,6 +444,15 @@ export const site = {
       pt: "Ter vocês com a gente é o maior presente! Se quiserem, vocês também podem contribuir para a nossa lua de mel. Obrigado por fazerem parte da nossa história!",
       en: "Having you with us is the greatest gift! If you wish, you can also contribute to our honeymoon. Thank you for being part of our story!",
     },
+    // Fim da lista: presente pelo Pix
+    pix: {
+      title: { pt: "Pensou em algo diferente?", en: "Thinking of something different?" },
+      text: {
+        pt: "Se você tinha outro presente em mente, também pode nos presentear pelo Pix.",
+        en: "If you had another gift in mind, you can also send it to us via Pix.",
+      },
+      key: "15997993752",
+    },
     cta: { pt: "Ver lista de presentes", en: "See our registry" },
     // Lista vinda do painel /admin (produtos ativos). Sem produtos: "Aguardando mais informações"
     give: { pt: "Presentear", en: "Give this gift" },
