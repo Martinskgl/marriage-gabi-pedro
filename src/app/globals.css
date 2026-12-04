@@ -2315,3 +2315,61 @@ figure {
     font-size: 18px;
   }
 }
+
+/* --- Hospedagem: hotéis indicados ---------------------------------------- */
+
+.hotels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1120px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.hotel-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.hotel-card__image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  margin-bottom: 8px;
+}
+
+.hotel-card__name {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.35rem;
+  line-height: 1.3;
+  color: var(--green);
+}
+
+.hotel-card__address {
+  color: var(--muted);
+  font-size: 15px;
+  margin-bottom: 8px;
+  flex: 1;
+}
+
+.hotel-card .btn {
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .hotels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .hotels {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+  }
+}

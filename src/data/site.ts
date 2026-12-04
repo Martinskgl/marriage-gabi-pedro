@@ -337,16 +337,53 @@ export const site = {
     eyebrow: "05",
     title: { pt: "Hospedagem", en: "Where to stay" },
     label: { pt: "Hotéis recomendados", en: "Recommended hotels" },
-    // Preencha quando os hotéis forem confirmados; vazio mostra "Aguardando mais informações"
-    hotels: [] as {
-      name: string;
-      area: Text;
-      price: Text;
-      note: Text;
-      link: string;
-      image: Media;
-    }[],
-    cta: { pt: "Reservar", en: "Book now" },
+    // Hotéis indicados pelos noivos, do mais perto ao mais longe do Itanhangá Golf Club.
+    // Endereços e links conferidos nos sites oficiais de cada hotel (dez/2026). Sem preços.
+    hotels: [
+      {
+        name: "Laghetto Stilo Barra",
+        area: "Barra da Tijuca",
+        address: "Rua Marcelo Roberto, 65 — Barra da Tijuca",
+        link: "https://www.laghettohoteis.com.br/hoteis/barra",
+        image: { src: "/photos/hoteis/laghetto-stilo-barra.webp", width: 1200, height: 607, alt: "Laghetto Stilo Barra" },
+      },
+      {
+        name: "Windsor Barra",
+        area: "Barra da Tijuca",
+        address: "Avenida Lúcio Costa, 2630 — Barra da Tijuca",
+        link: "https://www.windsorhoteis.com/hotel/windsor-barra/",
+        image: { src: "/photos/hoteis/windsor-barra.webp", width: 1200, height: 784, alt: "Windsor Barra" },
+      },
+      {
+        name: "Hotel Nacional",
+        area: "São Conrado",
+        address: "Avenida Niemeyer, 769 — São Conrado",
+        link: "https://hotelnacionalriodejaneiro.com/",
+        image: { src: "/photos/hoteis/hotel-nacional.webp", width: 1200, height: 655, alt: "Hotel Nacional" },
+      },
+      {
+        name: "Fasano Rio de Janeiro",
+        area: "Ipanema",
+        address: "Avenida Vieira Souto, 80 — Ipanema",
+        link: "https://fasano.com.br/hotel/fasano-rio-de-janeiro/",
+        image: { src: "/photos/hoteis/fasano-rio.webp", width: 1200, height: 785, alt: "Fasano Rio de Janeiro" },
+      },
+      {
+        name: "Fairmont Rio de Janeiro Copacabana",
+        area: "Copacabana",
+        address: "Avenida Atlântica, 4240 — Copacabana",
+        link: "https://www.fairmont.com/copacabana-rio/",
+        image: { src: "/photos/hoteis/fairmont-copacabana.webp", width: 1200, height: 766, alt: "Fairmont Rio de Janeiro Copacabana" },
+      },
+      {
+        name: "Copacabana Palace, A Belmond Hotel",
+        area: "Copacabana",
+        address: "Avenida Atlântica, 1702 — Copacabana",
+        link: "https://www.belmond.com/pt-br/hotels/south-america/brazil/copacabana-palace-rio-de-janeiro",
+        image: { src: "/photos/hoteis/copacabana-palace.webp", width: 1200, height: 593, alt: "Copacabana Palace, A Belmond Hotel" },
+      },
+    ],
+    cta: { pt: "Site do hotel", en: "Hotel website" },
   },
 
   message: {

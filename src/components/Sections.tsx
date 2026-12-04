@@ -275,22 +275,26 @@ export function Accommodation({ lang }: P) {
             </div>
           </dl>
         ) : (
-          acc.hotels.map((hotel, i) => (
-            <article key={i} className="hotel" data-reveal>
-              <MediaFrame media={hotel.image} lang={lang} className="hotel__media" sizes="(max-width: 900px) 90vw, 50vw" />
-              <div className="hotel__body">
-                <h3 className="hotel__name">{hotel.name}</h3>
-                <p className="eyebrow">{t(hotel.area, lang)}</p>
-                <p className="hotel__price">{t(hotel.price, lang)}</p>
-                <p>{t(hotel.note, lang)}</p>
-                {hotel.link && (
-                  <a href={hotel.link} className="btn btn--solid">
-                    {t(acc.cta, lang)}
-                  </a>
-                )}
-              </div>
-            </article>
-          ))
+          <div className="hotels">
+            {acc.hotels.map((hotel, i) => (
+              <article key={hotel.name} className="card hotel-card" data-reveal style={{ "--reveal-delay": `${(i % 3) * 120}ms` } as React.CSSProperties}>
+                <Image
+                  src={hotel.image.src}
+                  alt={hotel.image.alt}
+                  width={hotel.image.width}
+                  height={hotel.image.height}
+                  sizes="(max-width: 700px) 90vw, (max-width: 1100px) 45vw, 360px"
+                  className="hotel-card__image"
+                />
+                <p className="eyebrow">{hotel.area}</p>
+                <h3 className="hotel-card__name">{hotel.name}</h3>
+                <p className="hotel-card__address">{hotel.address}</p>
+                <a href={hotel.link} target="_blank" rel="noopener noreferrer" className="btn btn--solid btn--small">
+                  {t(acc.cta, lang)} ↗
+                </a>
+              </article>
+            ))}
+          </div>
         )}
       </div>
     </section>
