@@ -28,7 +28,7 @@ Para usar uma foto real, coloque o arquivo em `public/photos/` e preencha `src: 
 
 ### Vídeo da capa
 
-`hero.video` no `site.ts` aponta para `public/video/capa.mov` (P&B, em loop, no lugar da foto). Ele abre sem som,
+`hero.video` no `site.ts` aponta para `public/video/capa-v2.mov` (P&B, em loop, no lugar da foto). Ele abre sem som,
 porque os navegadores não permitem autoplay com som; o áudio liga no primeiro clique, toque ou tecla. O botão no canto
 inferior direito liga e desliga o som.
 

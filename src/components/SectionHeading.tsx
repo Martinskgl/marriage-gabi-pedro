@@ -3,13 +3,15 @@ type Props = {
   title: string;
   intro?: string;
   align?: "center" | "left";
+  /** Título na fonte Slight (script) */
+  script?: boolean;
 };
 
-export function SectionHeading({ eyebrow, title, intro, align = "center" }: Props) {
+export function SectionHeading({ eyebrow, title, intro, align = "center", script = false }: Props) {
   return (
     <header className={`heading heading--${align}`} data-reveal>
       <p className="eyebrow">{eyebrow}</p>
-      <h2 className="heading__title">{title}</h2>
+      <h2 className={`heading__title ${script ? "heading__title--script" : ""}`}>{title}</h2>
       {intro && <p className="heading__intro">{intro}</p>}
     </header>
   );

@@ -26,9 +26,9 @@ export function Header({ lang }: { lang: Locale }) {
   return (
     <header className={`header ${scrolled ? "header--solid" : ""} ${open ? "header--open" : ""}`}>
       <div className="header__inner">
-        <a href="#inicio" className="header__brand" onClick={close}>
+        <a href="#inicio" className="header__brand" onClick={close} aria-label={site.couple.names}>
           <Image src={site.couple.initials} alt="" width={40} height={35} className="header__monogram" />
-          <span>{site.couple.names}</span>
+          <span className="header__names">{site.couple.names}</span>
         </a>
 
         <nav className="header__nav" aria-label="Menu">

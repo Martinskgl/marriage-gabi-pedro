@@ -24,7 +24,7 @@ const LOREM_LONG =
   "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Curabitur pretium tincidunt lacus, nulla gravida orci a odio.";
 
 const PENDING: Text = { pt: "Aguardando mais informações", en: "Awaiting more information" };
-const MAPS_ITANHANGA = "https://www.google.com/maps/search/?api=1&query=Itanhang%C3%A1%20Golf%20Club%2C%20Rio%20de%20Janeiro";
+const MAPS_ITANHANGA = "https://maps.app.goo.gl/EHBJZbFdzJTQeKU37?g_st=ic";
 
 export const site = {
   couple: {
@@ -69,7 +69,7 @@ export const site = {
 
   hero: {
     // Vídeo P&B em loop no lugar da foto (HEVC; veja o README)
-    video: "/video/capa.mov",
+    video: "/video/capa-v2.mov",
     frame: { width: 900, height: 1200 },
     cta: { pt: "Confirme sua presença", en: "RSVP" },
   },
@@ -79,7 +79,6 @@ export const site = {
     lettering: { src: "/brand/de-tantos-lugares-green.png", alt: "De tantos lugares, aqui." },
     tree: { src: "/brand/arvore-itanhanga.jpg", width: 1800, height: 1192, alt: { pt: "Árvore do Itanhangá", en: "The Itanhangá tree" } },
     stamps: [
-      "/brand/stamp-ceara-rio.png",
       "/brand/stamp-central-park-brand.png",
       "/brand/stamp-penn-state-brand.png",
       "/brand/stamp-miami.png",
@@ -215,34 +214,8 @@ export const site = {
         stamp: "/brand/stamp-historia-4-pedido.png",
         image: { src: "/photos/historia-4-o-pedido-pb.jpg", width: 1200, height: 1800, alt: { pt: "O pedido de casamento", en: "The proposal" } } as Media,
       },
-      {
-        title: { pt: "Uma mensagem nossa", en: "A message from us" },
-        text: [
-          {
-            pt: "Nossa história foi acontecendo em muitos lugares. Começou com uma mensagem, ganhou vida em um encontro no Central Park e cresceu entre a amizade na faculdade, as viagens e os anos à distância.",
-            en: "Our story unfolded in many places. It began with a message, came to life in a meeting in Central Park and grew through our friendship in college, our travels and the years apart.",
-          },
-          {
-            pt: "E cada lugar também nos trouxe pessoas que hoje fazem parte de quem somos. Por isso, quando pensamos no nosso casamento, pensamos na alegria de reunir, em um só lugar, tantos pedaços da nossa vida.",
-            en: "And each place also brought us people who are now part of who we are. That is why, when we think about our wedding, we think of the joy of bringing together, in one place, so many pieces of our lives.",
-          },
-          {
-            pt: "De tantos lugares, aqui. No Rio de Janeiro, com as pessoas que mais amamos, para celebrar tudo o que nos trouxe até esse momento e a vida que queremos continuar construindo juntos.",
-            en: "From so many places, here. In Rio de Janeiro, with the people we love most, to celebrate everything that brought us to this moment and the life we want to keep building together.",
-          },
-          {
-            pt: "Mal podemos esperar para olhar ao redor e ver vocês ali.",
-            en: "We can hardly wait to look around and see you there.",
-          },
-          { pt: "Com amor,", en: "With love," },
-          "Gabi e Pedro",
-        ],
-        stamp: "/brand/monogram-initials.png",
-        // Sem foto neste capítulo; o selo da árvore vem depois da mensagem
-        afterStamp: "/brand/stamp-historia-arvore.png",
-      },
     ],
-    closing: { pt: "Nos vemos dia 26 de junho!", en: "See you June 26!" },
+    closing: { pt: "Nos vemos dia 26 de Junho!", en: "See you June 26!" },
   },
 
   // Sem conteúdo no documento: segue em lorem ipsum
@@ -294,19 +267,13 @@ export const site = {
   details: {
     eyebrow: "01",
     title: { pt: "Detalhes", en: "Details" },
-    date: { pt: "26 de junho de 2027 (sábado)", en: "June 26, 2027 (Saturday)" },
+    date: { pt: "Sábado, 26 de Junho de 2027", en: "Saturday, June 26, 2027" },
     items: [
       {
-        label: { pt: "Cerimônia", en: "Ceremony" },
+        label: { pt: "Recepção & Cerimônia", en: "Reception & Ceremony" },
         time: { pt: "16h30", en: "4:30 PM" } as Text,
         place: "Itanhangá Golf Club — Rio de Janeiro",
-        map: "", // Aguardando mais informações
-      },
-      {
-        label: { pt: "Recepção", en: "Reception" },
-        time: PENDING,
-        place: "Itanhangá Golf Club",
-        map: "", // Aguardando mais informações
+        map: MAPS_ITANHANGA,
       },
     ],
     guests: {
@@ -322,26 +289,25 @@ export const site = {
         },
       ],
     },
-    location: {
-      label: { pt: "Localização", en: "Location" },
-      rows: [
-        { label: { pt: "Cerimônia e recepção", en: "Ceremony and reception" }, value: "Itanhangá Golf Club — Rio de Janeiro." as Text },
-        { label: { pt: "Endereço completo e Google Maps", en: "Full address and Google Maps" }, value: PENDING },
-      ],
-    },
-    divider: { src: "/brand/divisoria-renda.png", width: 1600, height: 97 },
+    // Faixa de renda que se repete de ponta a ponta (desenho com 4 repetições)
+    divider: { src: "/brand/renda-faixa.png", width: 951, height: 184 },
     dressCode: {
       label: { pt: "Dress code", en: "Dress code" },
       valueLabel: { pt: "Traje:", en: "Attire:" },
       value: { pt: "Passeio Completo", en: "Formal" },
-      text: {
-        pt: "Queremos que todos estejam elegantes e confortáveis para celebrar esse dia com a gente!",
-        en: "We want everyone to feel elegant and comfortable as they celebrate this day with us!",
-      },
-      inspirationLabel: { pt: "Inspiração", en: "Inspiration" },
-      inspiration: Array.from({ length: 4 }, () => ({ width: 600, height: 800, alt: "Dress code" })) as Media[],
+      text: [
+        {
+          pt: "Queremos que todos estejam elegantes e confortáveis para celebrar esse dia com a gente! Ternos e vestidos elegantes são bem-vindos para tornar a noite ainda mais especial.",
+          en: "We want everyone to be elegant and comfortable to celebrate this day with us! Elegant suits and dresses are welcome to make the evening even more special.",
+        },
+        {
+          pt: "Pedimos que evitem trajes de cores claras.",
+          en: "We kindly ask that you avoid light-colored attire.",
+        },
+      ],
+      image: { src: "/brand/dress-code.webp", width: 1536, height: 1024, alt: { pt: "Ilustração de convidados em traje passeio completo", en: "Illustration of guests in formal attire" } },
     },
-    mapLabel: { pt: "Ver no Google Maps", en: "Open in Google Maps" },
+    mapLabel: "Google Maps",
     mapUrl: MAPS_ITANHANGA,
   },
 
@@ -392,16 +358,20 @@ export const site = {
         en: "We are so happy to be able to share this moment with you!",
       },
       {
-        pt: "Nossa história foi construída com muito amor, amizade e com a presença de pessoas especiais que fizeram parte de cada etapa do caminho.",
-        en: "Our story was built with a lot of love, friendship and the presence of special people who were part of every step of the way.",
+        pt: "Nossa história foi acontecendo em muitos lugares. Começou com uma mensagem, ganhou vida em um encontro no Central Park e cresceu entre a amizade na faculdade, as viagens e os anos à distância.",
+        en: "Our story unfolded in many places. It began with a message, came to life in a meeting in Central Park and grew through our friendship in college, our travels and the years apart.",
       },
       {
-        pt: "Ter vocês ao nosso lado nesse dia significa muito para nós, especialmente para aqueles que vão atravessar cidades, estados e até países para celebrar com a gente.",
-        en: "Having you by our side on this day means so much to us, especially those who will cross cities, states and even countries to celebrate with us.",
+        pt: "E cada lugar também nos trouxe pessoas que hoje fazem parte de quem somos. Por isso, quando pensamos no nosso casamento, pensamos na alegria de reunir, em um só lugar, tantos pedaços da nossa vida.",
+        en: "And each place also brought us people who are now part of who we are. That is why, when we think about our wedding, we think of the joy of bringing together, in one place, so many pieces of our lives.",
       },
       {
-        pt: "Preparamos tudo com muito carinho e esperamos que seja um dia inesquecível para todos nós.",
-        en: "We have prepared everything with great care and hope it will be an unforgettable day for all of us.",
+        pt: "De tantos lugares, aqui. No Rio de Janeiro, com as pessoas que mais amamos, para celebrar tudo o que nos trouxe até esse momento e a vida que queremos continuar construindo juntos.",
+        en: "From so many places, here. In Rio de Janeiro, with the people we love most, to celebrate everything that brought us to this moment and the life we want to keep building together.",
+      },
+      {
+        pt: "Mal podemos esperar para olhar ao redor e ver vocês ali.",
+        en: "We can hardly wait to look around and see you there.",
       },
     ],
     signature: { pt: "Com amor, Gabi e Pedro. ❤️", en: "With love, Gabi and Pedro. ❤️" },

@@ -40,7 +40,6 @@ export function Hero({ lang }: P) {
           <div className="arch">
             <HeroVideo lang={lang} />
           </div>
-          <Image src="/brand/stamp-ceara-rio.png" alt="" width={180} height={180} className="hero__stamp" />
         </div>
       </div>
     </section>
@@ -61,7 +60,6 @@ export function Story({ lang }: P) {
                 {item.text.map((p, j) => (
                   <p key={j}>{t(p, lang)}</p>
                 ))}
-                {item.afterStamp && <Image src={item.afterStamp} alt="" width={160} height={160} className="timeline__after-stamp" />}
               </div>
               <div className={`timeline__node ${item.stamp === site.couple.initials ? "timeline__node--mono" : ""}`} data-reveal="zoom">
                 <Image src={item.stamp} alt="" width={140} height={140} />
@@ -93,8 +91,9 @@ export function Intro({ lang }: P) {
         <Image src={intro.lettering.src} alt={intro.lettering.alt} width={520} height={520} className="intro__lettering" data-reveal="fade" />
         <div className="intro__scene">
           <Image src={intro.tree.src} alt={t(intro.tree.alt, lang)} width={intro.tree.width} height={intro.tree.height} sizes="(max-width: 900px) 100vw, 900px" className="intro__tree" data-reveal="fade" />
+          {/* O selo de flor saiu: os outros mantêm as posições 2, 3 e 4 */}
           {intro.stamps.map((stamp, i) => (
-            <Image key={stamp} src={stamp} alt="" width={200} height={200} className={`intro__stamp intro__stamp--${i + 1}`} data-reveal="zoom" />
+            <Image key={stamp} src={stamp} alt="" width={200} height={200} className={`intro__stamp intro__stamp--${i + 2}`} data-reveal="zoom" />
           ))}
         </div>
       </div>
@@ -158,19 +157,19 @@ export function Details({ lang }: P) {
   return (
     <section id="detalhes" className="section">
       <div className="container">
-        <SectionHeading eyebrow={t(details.eyebrow, lang)} title={t(details.title, lang)} intro={t(details.date, lang)} />
+        <SectionHeading eyebrow={t(details.eyebrow, lang)} title={t(details.title, lang)} intro={t(details.date, lang)} script />
         <div className="details">
           {details.items.map((item, i) => {
             const time = t(item.time, lang);
             const pending = time === t(site.pending, lang);
             return (
-              <article key={i} className="card" data-reveal style={{ "--reveal-delay": `${i * 150}ms` } as React.CSSProperties}>
+              <article key={i} className="card card--venue" data-reveal style={{ "--reveal-delay": `${i * 150}ms` } as React.CSSProperties}>
                 <p className="eyebrow">{t(item.label, lang)}</p>
-                <p className={`card__time ${pending ? "card__time--pending" : ""}`}>{time}</p>
                 <h3 className="card__place">{t(item.place, lang)}</h3>
+                <p className={`card__time ${pending ? "card__time--pending" : ""}`}>{time}</p>
                 {item.map && (
                   <a href={item.map} target="_blank" rel="noreferrer" className="link">
-                    {t(details.mapLabel, lang)} ↗
+                    {t(details.mapLabel, lang)}
                   </a>
                 )}
               </article>
@@ -186,34 +185,27 @@ export function Details({ lang }: P) {
             ))}
           </article>
 
-          <article className="card card--info" data-reveal style={{ "--reveal-delay": "150ms" } as React.CSSProperties}>
-            <p className="eyebrow">{t(details.location.label, lang)}</p>
-            <dl className="rows">
-              {details.location.rows.map((row, i) => (
-                <div key={i}>
-                  <dt>{t(row.label, lang)}</dt>
-                  <dd>{t(row.value, lang)}</dd>
-                </div>
-              ))}
-            </dl>
-          </article>
-
-          <div className="lace" aria-hidden="true" data-reveal="fade">
-            <Image src={details.divider.src} alt="" width={details.divider.width} height={details.divider.height} sizes="100vw" />
-          </div>
+          {/* Renda de ponta a ponta da tela, repetida na horizontal */}
+          <div className="lace" aria-hidden="true" data-reveal="fade" style={{ backgroundImage: `url(${details.divider.src})` }} />
 
           <article className="card card--wide" data-reveal>
             <p className="eyebrow">{t(dressCode.label, lang)}</p>
             <h3 className="card__place">
               <span className="card__place-label">{t(dressCode.valueLabel, lang)}</span> {t(dressCode.value, lang)}
             </h3>
-            <p className="card__note">{t(dressCode.text, lang)}</p>
-            <p className="eyebrow eyebrow--muted">{t(dressCode.inspirationLabel, lang)}</p>
-            <div className="inspiration">
-              {dressCode.inspiration.map((m, i) => (
-                <MediaFrame key={i} media={m} lang={lang} sizes="(max-width: 700px) 45vw, 20vw" />
-              ))}
-            </div>
+            {dressCode.text.map((p, i) => (
+              <p key={i} className="card__note">
+                {t(p, lang)}
+              </p>
+            ))}
+            <Image
+              src={dressCode.image.src}
+              alt={t(dressCode.image.alt, lang)}
+              width={dressCode.image.width}
+              height={dressCode.image.height}
+              sizes="(max-width: 900px) 90vw, 760px"
+              className="dress-code__image"
+            />
           </article>
         </div>
       </div>
