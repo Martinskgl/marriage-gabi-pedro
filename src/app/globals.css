@@ -2184,3 +2184,132 @@ figure {
 .gift__success {
   color: var(--green);
 }
+
+/* --- Lista de presentes: filtro por valor e paginação -------------------- */
+
+.gift-browser {
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
+
+.gift-browser__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px 28px;
+  margin-bottom: clamp(28px, 4vw, 44px);
+}
+
+.gift-browser__ranges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.chip {
+  min-height: 38px;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--green);
+  font-family: var(--font-body);
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+
+.chip:hover {
+  border-color: var(--green);
+}
+
+.chip--active {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--ivory);
+}
+
+.gift-browser__sort {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gift-browser__sort select {
+  min-height: 38px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--green);
+  font-family: var(--font-body);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 18px;
+  margin-top: clamp(32px, 5vw, 52px);
+}
+
+.pagination__pages {
+  display: flex;
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.pagination__page {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--green);
+  font-family: var(--font-body);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.pagination__page--active {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--ivory);
+}
+
+.pagination__step {
+  border: 0;
+  background: none;
+  color: var(--green);
+  font-family: var(--font-body);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 8px 4px;
+}
+
+.pagination__step:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+@media (max-width: 560px) {
+  /* No celular, só as setas */
+  .pagination__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .pagination__step {
+    font-size: 18px;
+  }
+}

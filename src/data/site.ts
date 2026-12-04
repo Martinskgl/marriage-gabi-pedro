@@ -415,6 +415,26 @@ export const site = {
     error: { pt: "Não foi possível registrar. Tente novamente.", en: "Could not register. Please try again." },
     // Pagamento pelo PayPal (aparece depois de confirmar nome e e-mail)
     payError: { pt: "Pagamento não concluído. Tente novamente.", en: "Payment not completed. Please try again." },
+    // Filtro por valor e paginação da lista
+    perPage: 6,
+    filterLabel: { pt: "Valor", en: "Price" },
+    ranges: [
+      { label: { pt: "Todos", en: "All" }, min: 0, max: Infinity },
+      { label: { pt: "Até R$ 200", en: "Up to R$ 200" }, min: 0, max: 200 },
+      { label: { pt: "R$ 201 a R$ 600", en: "R$ 201 to R$ 600" }, min: 200.01, max: 600 },
+      { label: { pt: "R$ 601 a R$ 1.000", en: "R$ 601 to R$ 1,000" }, min: 600.01, max: 1000 },
+      { label: { pt: "Acima de R$ 1.000", en: "Over R$ 1,000" }, min: 1000.01, max: Infinity },
+    ],
+    sortLabel: { pt: "Ordenar", en: "Sort" },
+    sorts: {
+      list: { pt: "Ordem da lista", en: "List order" },
+      asc: { pt: "Menor valor", en: "Lowest price" },
+      desc: { pt: "Maior valor", en: "Highest price" },
+    },
+    prev: { pt: "Anterior", en: "Previous" },
+    next: { pt: "Próxima", en: "Next" },
+    page: { pt: "Página", en: "Page" },
+    empty: { pt: "Nenhum presente nessa faixa de valor.", en: "No gifts in this price range." },
   },
 
   footer: {

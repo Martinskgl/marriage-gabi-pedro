@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { site, type Locale } from "@/data/site";
 import { t } from "@/lib/i18n";
 import { PaypalButtons, paypalEnabled, preloadPaypal } from "./PaypalButtons";
@@ -25,11 +25,104 @@ export function GiftList({ lang }: { lang: Locale }) {
   if (gifts === null) return null;
   if (gifts.length === 0) return <p className="pending">{t(site.pending, lang)}</p>;
 
+  return <GiftBrowser gifts={gifts} lang={lang} />;
+}
+
+type Sort = keyof typeof site.gifts.sorts;
+
+/** Filtro por faixa de valor, ordenação e paginação da lista. */
+function GiftBrowser({ gifts, lang }: { gifts: Gift[]; lang: Locale }) {
+  const g = site.gifts;
+  const [range, setRange] = useState(0);
+  const [sort, setSort] = useState<Sort>("list");
+  const [page, setPage] = useState(0);
+  const top = useRef<HTMLDivElement>(null);
+
+  const { min, max } = g.ranges[range];
+  const filtered = gifts.filter((gift) => gift.price >= min && gift.price <= max);
+  if (sort !== "list") filtered.sort((a, b) => (sort === "asc" ? a.price - b.price : b.price - a.price));
+
+  const pages = Math.max(1, Math.ceil(filtered.length / g.perPage));
+  const current = Math.min(page, pages - 1);
+  const visible = filtered.slice(current * g.perPage, (current + 1) * g.perPage);
+
+  const goTo = (p: number) => {
+    setPage(p);
+    top.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   return (
-    <div className="gifts">
-      {gifts.map((gift) => (
-        <GiftCard key={gift.uuid} gift={gift} lang={lang} />
-      ))}
+    <div className="gift-browser" ref={top}>
+      <div className="gift-browser__toolbar">
+        <div className="gift-browser__ranges" role="group" aria-label={t(g.filterLabel, lang)}>
+          {g.ranges.map((r, i) => (
+            <button
+              key={i}
+              type="button"
+              className={`chip ${i === range ? "chip--active" : ""}`}
+              aria-pressed={i === range}
+              onClick={() => {
+                setRange(i);
+                setPage(0);
+              }}
+            >
+              {t(r.label, lang)}
+            </button>
+          ))}
+        </div>
+        <label className="gift-browser__sort">
+          <span className="eyebrow">{t(g.sortLabel, lang)}</span>
+          <select
+            value={sort}
+            onChange={(e) => {
+              setSort(e.target.value as Sort);
+              setPage(0);
+            }}
+          >
+            {(Object.keys(g.sorts) as Sort[]).map((key) => (
+              <option key={key} value={key}>
+                {t(g.sorts[key], lang)}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+
+      {visible.length === 0 ? (
+        <p className="pending">{t(g.empty, lang)}</p>
+      ) : (
+        <div className="gifts">
+          {visible.map((gift) => (
+            <GiftCard key={gift.uuid} gift={gift} lang={lang} />
+          ))}
+        </div>
+      )}
+
+      {pages > 1 && (
+        <nav className="pagination" aria-label={t(g.page, lang)}>
+          <button type="button" className="pagination__step" onClick={() => goTo(current - 1)} disabled={current === 0}>
+            <span aria-hidden="true">←</span> <span className="pagination__label">{t(g.prev, lang)}</span>
+          </button>
+          <ol className="pagination__pages">
+            {Array.from({ length: pages }, (_, i) => (
+              <li key={i}>
+                <button
+                  type="button"
+                  className={`pagination__page ${i === current ? "pagination__page--active" : ""}`}
+                  aria-current={i === current ? "page" : undefined}
+                  aria-label={`${t(g.page, lang)} ${i + 1}`}
+                  onClick={() => goTo(i)}
+                >
+                  {i + 1}
+                </button>
+              </li>
+            ))}
+          </ol>
+          <button type="button" className="pagination__step" onClick={() => goTo(current + 1)} disabled={current === pages - 1}>
+            <span className="pagination__label">{t(g.next, lang)}</span> <span aria-hidden="true">→</span>
+          </button>
+        </nav>
+      )}
     </div>
   );
 }
