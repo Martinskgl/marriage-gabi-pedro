@@ -12,8 +12,8 @@ export async function POST(request: Request) {
     return Response.json({ ok: false, error: "dados" }, { status: 400 });
   }
 
-  // Campo invisível preenchido = robô. Responde "ok" sem gravar.
-  if (body.website) return Response.json({ ok: true });
+  // Sem campo anti-robô: o autopreenchimento dos navegadores o preenchia e o pedido era descartado.
+  // O pedido só vira "Pago" depois que o PayPal confirma o pagamento.
 
   const productId = String(body.productId ?? "");
   const name = String(body.nome ?? "").trim().slice(0, 100);
