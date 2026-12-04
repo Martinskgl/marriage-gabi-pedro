@@ -364,6 +364,9 @@ export function Gifts({ lang }: P) {
     <section id="presentes" className="section">
       <div className="container center">
         <SectionHeading eyebrow={t(gifts.eyebrow, lang)} title={t(gifts.title, lang)} />
+        <p className="gifts-intro" data-reveal>
+          {t(gifts.intro, lang)}
+        </p>
         {site.links.gifts ? (
           <a href={site.links.gifts} className="btn" data-reveal>
             {t(gifts.cta, lang)}

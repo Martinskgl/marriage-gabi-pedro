@@ -2189,6 +2189,14 @@ figure {
 
 /* --- Lista de presentes: filtro por valor e paginação -------------------- */
 
+.gifts-intro {
+  max-width: 620px;
+  margin: 0 auto 48px;
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--text);
+}
+
 .gift-browser {
   scroll-margin-top: calc(var(--header-h) + 24px);
 }
