@@ -411,7 +411,7 @@ export const site = {
         en: "We can hardly wait to look around and see you there.",
       },
     ],
-    signature: { pt: "Com amor, Gabi e Pedro. ❤️", en: "With love, Gabi and Pedro. ❤️" },
+    signature: { pt: "Com amor, Gabi e Pedro.", en: "With love, Gabi and Pedro." },
   },
 
   // Mensagens dos convidados: o formulário envia para uma planilha do Google (Apps Script).
