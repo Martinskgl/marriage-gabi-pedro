@@ -301,8 +301,8 @@ export const site = {
           en: "We want everyone to be elegant and comfortable to celebrate this day with us! Sophisticated attire is welcome to make the evening even more special.",
         },
         {
-          pt: "Pedimos que evitem trajes de cores claras.",
-          en: "We kindly ask that you avoid light-colored attire.",
+          pt: "Pedimos que evitem trajes brancos e off-white",
+          en: "We kindly ask that you avoid white and off-white attire",
         },
       ],
       image: { src: "/brand/dress-code.webp", width: 1536, height: 1024, alt: { pt: "Ilustração de convidados em traje passeio completo", en: "Illustration of guests in formal attire" } },
