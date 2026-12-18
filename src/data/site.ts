@@ -69,7 +69,7 @@ export const site = {
 
   hero: {
     // Vídeo P&B em loop no lugar da foto (HEVC; veja o README)
-    video: "/video/capa-v2.mov",
+    video: "/video/capa-v3.mov",
     frame: { width: 900, height: 1200 },
     cta: { pt: "Confirme sua presença", en: "RSVP" },
   },
